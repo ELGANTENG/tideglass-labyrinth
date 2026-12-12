@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tideglass Labyrinth — a timed maze of keys, currents and sentries</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="shell">
+  <header id="masthead">
+    <div>
+      <h1>TIDEGLASS <span>LABYRINTH</span></h1>
+      <p class="tagline">Chart the drowned glass maze. Take three tide keys, dodge the sentries, beat the clock to the beacon.</p>
+    </div>
+    <div id="levelBadge">LEVEL <strong id="levelNo">1</strong><small id="levelName">Shallows</small></div>
+  </header>
+
+  <section id="stage">
+    <div id="boardWrap">
+      <canvas id="board" width="760" height="560" aria-label="Maze board"></canvas>
+      <div id="banner" class="hidden">
+        <h2 id="bannerTitle">The beacon is lit</h2>
+        <p id="bannerText"></p>
+        <button id="bannerBtn" type="button">Next level</button>
+      </div>
+    </div>
+
+    <aside id="rail">
+      <div class="panel" id="runPanel">
+        <h3>THE RUN</h3>
+        <div class="statGrid">
+          <div class="stat"><label>TIME</label><strong id="statTime">0:00.0</strong></div>
+          <div class="stat"><label>STEPS</label><strong id="statSteps">0</strong></div>
+          <div class="stat"><label>SCORE</label><strong id="statScore">0</strong></div>
+          <div class="stat"><label>BEST</label><strong id="statBest">—</strong></div>
+        </div>
+        <div class="rowBetween"><span>Tide keys</span><span id="keyPips" aria-label="keys collected"></span></div>
+        <div class="rowBetween"><span>Hearts</span><span id="heartPips"></span></div>
+        <div class="rowBetween"><span>Map charted</span><strong id="statCharted">0%</strong></div>
+        <div class="meter"><div id="chartedBar"></div></div>
+        <div class="rowBetween"><span>Beacon</span><strong id="statBeacon">locked · 3 keys</strong></div>
+      </div>
+
+      <div class="panel" id="mapPanel">
+        <h3>KEEPER'S MAP <small>fills as you explore</small></h3>
+        <canvas id="minimap" width="248" height="184" aria-label="Explored map"></canvas>
+        <div class="legend">
+          <span><i class="dot you"></i>you</span>
+          <span><i class="dot key"></i>tide key</span>
+          <span><i class="dot sentry"></i>sentry</span>
+          <span><i class="dot exit"></i>beacon exit</span>
+        </div>
+      </div>
+
+      <div class="panel" id="toolPanel">
+        <h3>TOOLS</h3>
+        <button id="hintBtn" type="button">🧭 Compass pulse <kbd>H</kbd></button>
+        <button id="dashBtn" type="button">💨 Current dash <kbd>Shift</kbd></button>
+        <button id="pauseBtn" type="button">⏸ Pause <kbd>P</kbd></button>
+        <button id="restartBtn" type="button">↺ Restart level <kbd>R</kbd></button>
+        <p class="hint" id="toolHint">Compass shows the true route for 2 seconds. A sentry touch costs a heart and 5 seconds.</p>
+      </div>
+    </aside>
+  </section>
+
+  <footer id="controls">
+    <span><kbd>W A S D</kbd> / <kbd>← ↑ ↓ →</kbd> move</span>
+    <span><kbd>Mouse click</kbd> sail to a charted cell</span>
+    <span><kbd>Shift</kbd> dash</span>
+    <span><kbd>H</kbd> compass</span>
+    <span><kbd>M</kbd> sound</span>
+    <span id="soundState">sound on</span>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
